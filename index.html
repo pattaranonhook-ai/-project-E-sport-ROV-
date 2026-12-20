@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>E-sport ROV - สมัครแข่งขัน</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <!-- มุมขวาบน: ปุ่มโหมดมืด -->
+    <div class="top-bar">
+      <button id="darkModeBtn" class="btn-outline" type="button">🌙 โหมดมืด</button>
+    </div>
+
+    <!-- ส่วนหัว: โลโก้ ร.ร. x SPA และแบนเนอร์ E-sport ROV -->
+    <header class="header-section">
+      <div class="logo-collab">
+        <div class="logo-box school-logo">
+          <img src="school-logo.png" alt="โลโก้โรงเรียน">
+        </div>
+        <span class="collab-x">X</span>
+        <div class="logo-box spa-logo">
+          <img src="spa-logo.png" alt="โลโก้ SPA">
+        </div>
+      </div>
+
+      <div class="event-banner">
+        <h1>E-sport ROV</h1>
+      </div>
+    </header>
+
+    <!-- REQ-01: แถบสลับหน้าจอ 2 ส่วนชัดเจน (Multi-View) -->
+    <nav class="view-tabs">
+      <button type="button" id="tabRegisterBtn" class="tab-btn active">📝 กรอกข้อมูลสมัครแข่ง</button>
+      <button type="button" id="tabDashboardBtn" class="tab-btn">
+        🏆 รายชื่อทีมที่สมัคร (<span id="navTeamCount">0</span>/10)
+      </button>
+    </nav>
+
+    <!-- ================= หน้าจอที่ 1: ฟอร์มสมัครแข่งขัน ================= -->
+    <main id="registerView">
+      <h2 class="section-heading">กรอกข้อมูลสมัครแข่ง</h2>
+
+      <!-- กล่องแสดงสถานะ / แจ้งเตือนข้อผิดพลาด -->
+      <div id="statusMessage" class="status-box" hidden></div>
+
+      <form id="registerForm" novalidate>
+        <!-- กล่องที่ 1: อัปโหลดโลโก้ และ ชื่อทีม -->
+        <section class="card-box">
+          <label for="logoInput" class="logo-dropzone" id="dropzone">
+            <img id="logoPreview" src="" alt="ตัวอย่างโลโก้" hidden>
+            <div id="dropzoneText">
+              <p class="file-hint">PNG, JPEG</p>
+              <p class="drop-label">วางโลโก้</p>
+            </div>
+          </label>
+
+          <div class="input-row">
+            <input type="file" id="logoInput" accept="image/png, image/jpeg" class="file-input">
+          </div>
+
+          <div class="input-row team-submit-row">
+            <input type="text" id="teamName" placeholder="ใส่ชื่อทีม">
+            <button type="submit" id="submitBtn" class="btn-submit">ส่ง</button>
+          </div>
+        </section>
+
+        <!-- กล่องที่ 2: ตารางรายชื่อสมาชิก 5 คน -->
+        <section class="card-box">
+          <div class="list-title-box">
+            <h3>รายชื่อทีม</h3>
+          </div>
+
+          <div class="table-responsive">
+            <table class="roster-table">
+              <thead>
+                <tr>
+                  <th style="width: 50px;">ที่</th>
+                  <th>ชื่อ - นามสกุล</th>
+                  <th style="width: 110px;">ชั้น (ม.a/a)</th>
+                  <th style="width: 90px;">เลขที่ (No.a)</th>
+                  <th style="width: 160px;">Student Number</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num-col">1</td>
+                  <td><input type="text" id="name1" placeholder="ชื่อ - นามสกุล"></td>
+                  <td><input type="text" id="class1" placeholder="ม.a/a"></td>
+                  <td><input type="text" id="no1" placeholder="No. a"></td>
+                  <td><input type="text" id="studentId1" maxlength="5" placeholder="ตัวเลข 5 หลัก"></td>
+                </tr>
+                <tr>
+                  <td class="num-col">2</td>
+                  <td><input type="text" id="name2" placeholder="ชื่อ - นามสกุล"></td>
+                  <td><input type="text" id="class2" placeholder="ม.a/a"></td>
+                  <td><input type="text" id="no2" placeholder="No. a"></td>
+                  <td><input type="text" id="studentId2" maxlength="5" placeholder="ตัวเลข 5 หลัก"></td>
+                </tr>
+                <tr>
+                  <td class="num-col">3</td>
+                  <td><input type="text" id="name3" placeholder="ชื่อ - นามสกุล"></td>
+                  <td><input type="text" id="class3" placeholder="ม.a/a"></td>
+                  <td><input type="text" id="no3" placeholder="No. a"></td>
+                  <td><input type="text" id="studentId3" maxlength="5" placeholder="ตัวเลข 5 หลัก"></td>
+                </tr>
+                <tr>
+                  <td class="num-col">4</td>
+                  <td><input type="text" id="name4" placeholder="ชื่อ - นามสกุล"></td>
+                  <td><input type="text" id="class4" placeholder="ม.a/a"></td>
+                  <td><input type="text" id="no4" placeholder="No. a"></td>
+                  <td><input type="text" id="studentId4" maxlength="5" placeholder="ตัวเลข 5 หลัก"></td>
+                </tr>
+                <tr>
+                  <td class="num-col">5</td>
+                  <td><input type="text" id="name5" placeholder="ชื่อ - นามสกุล"></td>
+                  <td><input type="text" id="class5" placeholder="ม.a/a"></td>
+                  <td><input type="text" id="no5" placeholder="No. a"></td>
+                  <td><input type="text" id="studentId5" maxlength="5" placeholder="ตัวเลข 5 หลัก"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </form>
+    </main>
+
+    <!-- ================= หน้าจอที่ 2: แดชบอร์ดสรุปผลและรายชื่อทีม ================= -->
+    <section id="dashboardView" hidden>
+      <h2 class="section-heading">รายชื่อทีมที่ลงทะเบียนแล้ว</h2>
+
+      <!-- การ์ดสรุปจำนวนทีม -->
+      <div class="summary-bar card-box">
+        <div>
+          <p class="summary-label">จำนวนทีมที่สมัครทั้งหมด</p>
+          <p class="summary-count"><span id="totalTeamsCount">0</span> / 10 ทีม</p>
+        </div>
+        <span id="quotaBadge" class="badge-open">เปิดรับสมัคร</span>
+      </div>
+
+      <!-- พื้นที่ Render การ์ดทีมแบบไดนามิก -->
+      <div id="teamListContainer" class="team-list"></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
