@@ -1,4 +1,4 @@
-// ================= ค่าคงที่ & ตัวแปรหลัก (REQ-03 & REQ-04) =================
+// กำหนด ค่าคงที่ & ตัวแปรหลัก  
 const STORAGE_KEY = 'rov_esport_teams_v1';
 const MAX_TEAMS = 10;
 
@@ -21,7 +21,7 @@ const totalTeamsCount = document.getElementById('totalTeamsCount');
 const quotaBadge = document.getElementById('quotaBadge');
 const teamListContainer = document.getElementById('teamListContainer');
 
-// ================= 1. สลับหน้าจอ 2 ส่วน (REQ-01) =================
+//  1. สลับหน้าจอ 2 ส่วน (REQ-01) 
 function switchView(viewName) {
   if (viewName === 'register') {
     registerView.hidden = false;
@@ -40,7 +40,7 @@ function switchView(viewName) {
 tabRegisterBtn.addEventListener('click', () => switchView('register'));
 tabDashboardBtn.addEventListener('click', () => switchView('dashboard'));
 
-// ================= 2. โหมดมืด & พรีวิวโลโก้ =================
+//  2. โหมดมืด & พรีวิวโลโก้ 
 const darkModeBtn = document.getElementById('darkModeBtn');
 darkModeBtn.addEventListener('click', () => {
   document.body.classList.toggle('dark-mode');
@@ -66,15 +66,14 @@ logoInput.addEventListener('change', (event) => {
   }
 });
 
-// ================= 3. ฟังก์ชันแสดงแจ้งเตือน =================
+//  3. ฟังก์ชันแสดงแจ้งเตือน 
 function showStatus(message, type) {
   statusMessage.textContent = message;
   statusMessage.className = `status-box ${type}`;
   statusMessage.hidden = false;
 }
 
-// ================= 4. ตรวจสอบเงื่อนไขและบันทึกข้อมูล (REQ-02) =================
-// ================= 4. ตรวจสอบเงื่อนไขและบันทึกข้อมูล (REQ-02) =================
+//  4. ตรวจสอบเงื่อนไขและบันทึกข้อมูล (REQ-02) 
 registerForm.addEventListener('submit', (event) => {
   event.preventDefault();
 
@@ -206,7 +205,7 @@ registerForm.addEventListener('submit', (event) => {
   showStatus(`✅ ลงทะเบียนทีม "${teamName}" สำเร็จ! (ทีมที่ ${registeredTeams.length}/${MAX_TEAMS})`, 'success');
 });
 
-// ================= 5. บันทึกลง localStorage และอัปเดตหน้าเว็บ (REQ-03 & REQ-04) =================
+// 5. บันทึกลง localStorage และอัปเดตหน้าเว็บ (REQ-03 & REQ-04) 
 function saveAndSync() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(registeredTeams));
   updateQuotaUI();
@@ -277,7 +276,7 @@ function renderTeams() {
   });
 }
 
-// ฟังก์ชันลบทีม (อัปเดตตัวนับและ localStorage ทันที)
+// ฟังก์ชันลบทีม (อัปเดตตัวนับและ localStorage )
 window.deleteTeam = function (teamId) {
   registeredTeams = registeredTeams.filter((team) => team.id !== teamId);
   saveAndSync();
