@@ -220,7 +220,11 @@ registerForm.addEventListener('submit', (event) => {
 
 // 5. บันทึกลง localStorage และอัปเดตหน้าเว็บ (REQ-03 & REQ-04) 
 function saveAndSync() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(registeredTeams));
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(registeredTeams));
+  } catch (error) {
+    alert('⚠️ พื้นที่จัดเก็บบนเบราว์เซอร์เต็ม กรุณาลบทีมเก่าออกก่อน หรือใช้รูปโลโก้ขนาดเล็กลง');
+  }
   updateQuotaUI();
   renderTeams();
 }
