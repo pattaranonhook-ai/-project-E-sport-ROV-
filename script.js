@@ -52,33 +52,20 @@ const logoInput = document.getElementById('logoInput');
 const logoPreview = document.getElementById('logoPreview');
 const dropzoneText = document.getElementById('dropzoneText');
 
-function resizeImageToBase64(file, maxSize = 150) {
-  return new Promise((resolve) => {
-    const reader = new FileReader();
-    reader.onload = (e) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement('canvas');
-        canvas.width = maxSize;
-        canvas.height = maxSize;
-        const ctx = canvas.getContext('2d');
-        ctx.drawImage(img, 0, 0, maxSize, maxSize);
-        resolve(canvas.toDataURL('image/jpeg', 0.8));
-      };
-      img.src = e.target.result;
-    };
-    reader.readAsDataURL(file);
-  });
-}
-logoInput.addEventListener('change', async (event) => {
+logoInput.addEventListener('change', (event) => {
   const file = event.target.files[0];
   if (file) {
-    currentLogoBase64 = await resizeImageToBase64(file, 150);
-    logoPreview.src = currentLogoBase64;
-    logoPreview.hidden = false;
-    dropzoneText.hidden = true;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      currentLogoBase64 = e.target.result;
+      logoPreview.src = currentLogoBase64;
+      logoPreview.hidden = false;
+      dropzoneText.hidden = true;
+    };
+    reader.readAsDataURL(file);
   }
 });
+
 //  3. ฟังก์ชันแสดงแจ้งเตือน 
 function showStatus(message, type) {
   statusMessage.textContent = message;
@@ -220,11 +207,7 @@ registerForm.addEventListener('submit', (event) => {
 
 // 5. บันทึกลง localStorage และอัปเดตหน้าเว็บ (REQ-03 & REQ-04) 
 function saveAndSync() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(registeredTeams));
-  } catch (error) {
-    alert('⚠️ พื้นที่จัดเก็บบนเบราว์เซอร์เต็ม กรุณาลบทีมเก่าออกก่อน หรือใช้รูปโลโก้ขนาดเล็กลง');
-  }
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(registeredTeams));
   updateQuotaUI();
   renderTeams();
 }
