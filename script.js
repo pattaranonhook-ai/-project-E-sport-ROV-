@@ -47,7 +47,24 @@ darkModeBtn.addEventListener('click', () => {
   const isDark = document.body.classList.contains('dark-mode');
   darkModeBtn.textContent = isDark ? '☀️ โหมดสว่าง' : '🌙 โหมดมืด';
 });
-
+function resizeImageToBase64(file, maxSize = 150) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = maxSize;
+        canvas.height = maxSize;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, maxSize, maxSize);
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
 const logoInput = document.getElementById('logoInput');
 const logoPreview = document.getElementById('logoPreview');
 const dropzoneText = document.getElementById('dropzoneText');
