@@ -52,20 +52,33 @@ const logoInput = document.getElementById('logoInput');
 const logoPreview = document.getElementById('logoPreview');
 const dropzoneText = document.getElementById('dropzoneText');
 
-logoInput.addEventListener('change', (event) => {
-  const file = event.target.files[0];
-  if (file) {
+function resizeImageToBase64(file, maxSize = 150) {
+  return new Promise((resolve) => {
     const reader = new FileReader();
     reader.onload = (e) => {
-      currentLogoBase64 = e.target.result;
-      logoPreview.src = currentLogoBase64;
-      logoPreview.hidden = false;
-      dropzoneText.hidden = true;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = maxSize;
+        canvas.height = maxSize;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, maxSize, maxSize);
+        resolve(canvas.toDataURL('image/jpeg', 0.8));
+      };
+      img.src = e.target.result;
     };
     reader.readAsDataURL(file);
+  });
+}
+logoInput.addEventListener('change', async (event) => {
+  const file = event.target.files[0];
+  if (file) {
+    currentLogoBase64 = await resizeImageToBase64(file, 150);
+    logoPreview.src = currentLogoBase64;
+    logoPreview.hidden = false;
+    dropzoneText.hidden = true;
   }
 });
-
 //  3. ฟังก์ชันแสดงแจ้งเตือน 
 function showStatus(message, type) {
   statusMessage.textContent = message;
